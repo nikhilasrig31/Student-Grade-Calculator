@@ -1,0 +1,53 @@
+def calculate_grade(percentage):
+    """Returns the letter grade based on percentage score."""
+    if percentage >= 90:
+        return 'A'
+    elif percentage >= 80:
+        return 'B'
+    elif percentage >= 70:
+        return 'C'
+    elif percentage >= 60:
+        return 'D'
+    else:
+        return 'F'
+
+def main():
+    print("--- Student Grade Calculator ---")
+    
+    # Get the total number of subjects
+    while True:
+        try:
+            num_subjects = int(input("Enter the number of subjects: "))
+            if num_subjects > 0:
+                break
+            print("Please enter a number greater than 0.")
+        except ValueError:
+            print("Invalid input. Please enter a whole number.")
+
+    marks = []
+    
+    # Collect marks for each subject with validation
+    for i in range(1, num_subjects + 1):
+        while True:
+            try:
+                score = float(input(f"Enter marks for Subject {i} (0-100): "))
+                if 0 <= score <= 100:
+                    marks.append(score)
+                    break
+                print("Marks must be between 0 and 100.")
+            except ValueError:
+                print("Invalid input. Please enter a valid number.")
+
+    # Calculate metrics
+    total_marks = sum(marks)
+    average_percentage = total_marks / num_subjects
+    final_grade = calculate_grade(average_percentage)
+
+    # Display results
+    print("\n--- Final Report Card ---")
+    print(f"Total Marks Obtained: {total_marks:.2f} out of {num_subjects * 100}")
+    print(f"Average Percentage:   {average_percentage:.2f}%")
+    print(f"Final Letter Grade:   {final_grade}")
+
+if __name__ == "__main__":
+    main()
